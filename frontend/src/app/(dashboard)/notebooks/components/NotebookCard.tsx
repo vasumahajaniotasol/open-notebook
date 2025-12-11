@@ -46,86 +46,105 @@ export function NotebookCard({ notebook }: NotebookCardProps) {
 
   return (
     <>
-      <Card 
-        className="group card-hover"
-        onClick={handleCardClick}
-        style={{ cursor: 'pointer' }}
+      <Card
+  className="
+    group cursor-pointer transition-all duration-200 
+    hover:shadow-md hover:-translate-y-1
+    border rounded-xl p-3
+  "
+  onClick={handleCardClick}
+>
+  <CardHeader className="p-0 pb-2">
+    <div className="flex items-start justify-between gap-2">
+      
+      {/* Title + Archived Badge */}
+      <div className="flex-1 min-w-0">
+        <CardTitle className="text-sm font-semibold truncate 
+          group-hover:text-primary transition-colors">
+          {notebook.name}
+        </CardTitle>
+
+        {notebook.archived && (
+          <Badge variant="secondary" className="mt-1 text-[10px] px-1.5 py-0.5">
+            Archived
+          </Badge>
+        )}
+      </div>
+
+      {/* Menu */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="
+              h-6 w-6 p-0 opacity-0 group-hover:opacity-100 
+              transition-opacity
+            "
+            onClick={(e) => e.stopPropagation()}
+          >
+            <MoreHorizontal className="h-4 w-4" />
+          </Button>
+        </DropdownMenuTrigger>
+
+        <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
+          <DropdownMenuItem onClick={handleArchiveToggle}>
+            {notebook.archived ? (
+              <>
+                <ArchiveRestore className="h-4 w-4 mr-2" /> Unarchive
+              </>
+            ) : (
+              <>
+                <Archive className="h-4 w-4 mr-2" /> Archive
+              </>
+            )}
+          </DropdownMenuItem>
+
+          <DropdownMenuItem
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowDeleteDialog(true);
+            }}
+            className="text-red-600"
+          >
+            <Trash2 className="h-4 w-4 mr-2" /> Delete
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  </CardHeader>
+
+  <CardContent className="p-0">
+    {/* Description */}
+    <CardDescription className="text-xs line-clamp-2 mt-1 text-muted-foreground">
+      {notebook.description || "No description"}
+    </CardDescription>
+
+    {/* Updated Time */}
+    <div className="mt-2 text-[11px] text-muted-foreground">
+      Updated{" "}
+      {formatDistanceToNow(new Date(notebook.updated), { addSuffix: true })}
+    </div>
+
+    {/* Footer */}
+    <div className="mt-3 flex items-center gap-2 border-t pt-2">
+      <Badge
+        variant="outline"
+        className="text-xs flex items-center gap-1 px-1.5 py-0.5 border-primary/40 text-primary"
       >
-          <CardHeader className="pb-3">
-            <div className="flex items-start justify-between">
-              <div className="flex-1 min-w-0">
-                <CardTitle className="text-base truncate group-hover:text-primary transition-colors">
-                  {notebook.name}
-                </CardTitle>
-                {notebook.archived && (
-                  <Badge variant="secondary" className="mt-1">
-                    Archived
-                  </Badge>
-                )}
-              </div>
-              
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="opacity-0 group-hover:opacity-100 transition-opacity"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <MoreHorizontal className="h-4 w-4" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
-                  <DropdownMenuItem onClick={handleArchiveToggle}>
-                    {notebook.archived ? (
-                      <>
-                        <ArchiveRestore className="h-4 w-4 mr-2" />
-                        Unarchive
-                      </>
-                    ) : (
-                      <>
-                        <Archive className="h-4 w-4 mr-2" />
-                        Archive
-                      </>
-                    )}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      setShowDeleteDialog(true)
-                    }}
-                    className="text-red-600"
-                  >
-                    <Trash2 className="h-4 w-4 mr-2" />
-                    Delete
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
-          </CardHeader>
-          
-          <CardContent>
-            <CardDescription className="line-clamp-2 text-sm">
-              {notebook.description || 'No description'}
-            </CardDescription>
+        <FileText className="h-3 w-3" /> {notebook.source_count}
+      </Badge>
 
-            <div className="mt-3 text-xs text-muted-foreground">
-              Updated {formatDistanceToNow(new Date(notebook.updated), { addSuffix: true })}
-            </div>
+      <Badge
+        variant="outline"
+        className="text-xs flex items-center gap-1 px-1.5 py-0.5 border-primary/40 text-primary"
+      >
+        <StickyNote className="h-3 w-3" /> {notebook.note_count}
+      </Badge>
+    </div>
+  </CardContent>
+</Card>
 
-            {/* Item counts footer */}
-            <div className="mt-3 flex items-center gap-1.5 border-t pt-3">
-              <Badge variant="outline" className="text-xs flex items-center gap-1 px-1.5 py-0.5 text-primary border-primary/50">
-                <FileText className="h-3 w-3" />
-                <span>{notebook.source_count}</span>
-              </Badge>
-              <Badge variant="outline" className="text-xs flex items-center gap-1 px-1.5 py-0.5 text-primary border-primary/50">
-                <StickyNote className="h-3 w-3" />
-                <span>{notebook.note_count}</span>
-              </Badge>
-            </div>
-          </CardContent>
-      </Card>
 
       <ConfirmDialog
         open={showDeleteDialog}

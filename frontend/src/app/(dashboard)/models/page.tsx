@@ -79,7 +79,7 @@ export default function ModelsPage() {
               providers={providers}
               isLoading={modelsLoading}
             />
-            <ModelTypeSection 
+            {/* <ModelTypeSection 
               type="text_to_speech" 
               models={models} 
               providers={providers}
@@ -90,7 +90,7 @@ export default function ModelsPage() {
               models={models} 
               providers={providers}
               isLoading={modelsLoading}
-            />
+            /> */}
           </div>
         </div>
         </div>
