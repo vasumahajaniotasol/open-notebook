@@ -1,60 +1,59 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Gradient Definitions -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="331.609" height="94.336" viewBox="0 0 331.609 94.336">
   <defs>
-    <linearGradient id="nodeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#bd34fe;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#41d1ff;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#bd34fe;stop-opacity:0.3" />
-      <stop offset="100%" style="stop-color:#41d1ff;stop-opacity:0.3" />
+    <linearGradient id="linear-gradient" x1="0.561" y1="0.479" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#609cfc"/>
+      <stop offset="1" stop-color="#05294e"/>
     </linearGradient>
   </defs>
-
-  <!-- Connection Lines -->
-  <g class="connections">
-    <path d="M120 80L80 120" stroke="url(#lineGradient)" stroke-width="2"/>
-    <path d="M120 80L160 120" stroke="url(#lineGradient)" stroke-width="2"/>
-    <path d="M80 120L120 160" stroke="url(#lineGradient)" stroke-width="2"/>
-    <path d="M160 120L120 160" stroke="url(#lineGradient)" stroke-width="2"/>
-    <path d="M80 120L160 120" stroke="url(#lineGradient)" stroke-width="2"/>
+  <g id="Group_16897" data-name="Group 16897" transform="translate(-63.778 -610.918)">
+    <g id="Group_16896" data-name="Group 16896" transform="translate(64.975 612.203)">
+      <g id="Group_16912" data-name="Group 16912">
+        <g id="Capa_1" data-name="Capa 1" transform="translate(108.32 8)">
+          <g id="Group_9098" data-name="Group 9098">
+            <rect id="Rectangle_226" data-name="Rectangle 226" width="1.974" height="75.897" fill="#000"/>
+          </g>
+        </g>
+        <path id="Subtraction_5" data-name="Subtraction 5" d="M76.83,91.487h0L52.068,76.515l10.74-9.128V77.621h3.519V64.4l3.7-3.147,6.8,30.237Zm-58.693,0h0l5.425-24.124,2.582,2.194A4.393,4.393,0,0,0,32.389,69a4.534,4.534,0,0,0-.544-6.325L19.908,52.53a4.5,4.5,0,0,0-.377-.288L0,34.945l34.036-3.117L47.482,0,60.926,31.828l34.026,3.117h.014L69.282,57.693,50.128,73.973V21.84h-5.2V49.551L38.9,43.187l-4.415-4.656a8.648,8.648,0,0,0-5.628-2.4,4.415,4.415,0,0,0-3.422,1.4,4.768,4.768,0,0,0-.9,4.291,9.122,9.122,0,0,0,2.852,4.7l17.545,15.92V75.286l-26.794,16.2Z" stroke="rgba(0,0,0,0)" stroke-width="1" fill="url(#linear-gradient)"/>
+        <path id="Path_6720" data-name="Path 6720" d="M-102.228,0h1.554V-14.7h-1.554Zm10.4.126c3.759,0,5.481-1.848,5.481-4.011,0-5.355-9.051-2.919-9.051-6.951,0-1.47,1.2-2.667,3.885-2.667a7.568,7.568,0,0,1,4.032,1.218l.525-1.239a8.3,8.3,0,0,0-4.557-1.3c-3.738,0-5.418,1.869-5.418,4.032,0,5.439,9.051,2.961,9.051,6.993,0,1.449-1.2,2.6-3.948,2.6a7.219,7.219,0,0,1-4.851-1.785l-.609,1.2A7.971,7.971,0,0,0-91.833.126ZM-82.971,0h9.786V-1.344h-8.232V-14.7h-1.554Zm20.727,0h1.554V-13.356h5.166V-14.7H-67.41v1.344h5.166Zm10.752-1.344V-6.8h7.6V-8.127h-7.6v-5.229h8.526V-14.7h-10.08V0h10.4V-1.344ZM-32.7.126a7.148,7.148,0,0,0,5.4-2.163l-.987-.987A5.766,5.766,0,0,1-32.634-1.26,6.007,6.007,0,0,1-38.85-7.35a6.007,6.007,0,0,1,6.216-6.09A5.826,5.826,0,0,1-28.287-11.7l.987-.987a7.118,7.118,0,0,0-5.376-2.142A7.38,7.38,0,0,0-40.383-7.35,7.375,7.375,0,0,0-32.7.126ZM-13.23-14.7v6.552h-9.2V-14.7h-1.554V0h1.554V-6.783h9.2V0H-11.7V-14.7Zm17.073,0V-2.772L-5.628-14.7H-6.909V0h1.554V-11.928L4.1,0H5.376V-14.7ZM16.59.126A7.392,7.392,0,0,0,24.3-7.35a7.392,7.392,0,0,0-7.707-7.476A7.4,7.4,0,0,0,8.862-7.35,7.4,7.4,0,0,0,16.59.126Zm0-1.386A5.978,5.978,0,0,1,10.4-7.35a5.978,5.978,0,0,1,6.195-6.09,5.955,5.955,0,0,1,6.153,6.09A5.955,5.955,0,0,1,16.59-1.26ZM27.783,0h9.786V-1.344H29.337V-14.7H27.783Zm18.5.126A7.392,7.392,0,0,0,53.991-7.35a7.392,7.392,0,0,0-7.707-7.476A7.4,7.4,0,0,0,38.556-7.35,7.4,7.4,0,0,0,46.284.126Zm0-1.386a5.978,5.978,0,0,1-6.195-6.09,5.978,5.978,0,0,1,6.195-6.09,5.955,5.955,0,0,1,6.153,6.09A5.955,5.955,0,0,1,46.284-1.26ZM67.83-2.394A6.364,6.364,0,0,1,63.987-1.26a6.024,6.024,0,0,1-6.279-6.09,6.017,6.017,0,0,1,6.3-6.09,6,6,0,0,1,4.431,1.722l.966-.987a7.244,7.244,0,0,0-5.46-2.121,7.4,7.4,0,0,0-7.77,7.476A7.391,7.391,0,0,0,63.924.126a8.112,8.112,0,0,0,5.4-1.869V-7.35H67.83ZM73.71,0h1.554V-14.7H73.71Zm7.9-1.344V-6.8h7.6V-8.127h-7.6v-5.229h8.526V-14.7H80.052V0h10.4V-1.344ZM98.154.126c3.759,0,5.481-1.848,5.481-4.011,0-5.355-9.051-2.919-9.051-6.951,0-1.47,1.2-2.667,3.885-2.667a7.568,7.568,0,0,1,4.032,1.218l.525-1.239a8.3,8.3,0,0,0-4.557-1.3c-3.738,0-5.418,1.869-5.418,4.032,0,5.439,9.051,2.961,9.051,6.993,0,1.449-1.2,2.6-3.948,2.6A7.219,7.219,0,0,1,93.3-2.982l-.609,1.2A7.971,7.971,0,0,0,98.154.126Z" transform="translate(226.777 52.918)" fill="#000"/>
+      </g>
+    </g>
   </g>
-
-  <!-- Nodes -->
-  <g class="nodes">
-    <!-- Central Node -->
-    <circle cx="120" cy="80" r="20" fill="url(#nodeGradient)"/>
-    <circle cx="120" cy="80" r="24" stroke="url(#nodeGradient)" stroke-width="1" fill="none"/>
-    
-    <!-- Left Node -->
-    <circle cx="80" cy="120" r="16" fill="url(#nodeGradient)"/>
-    <circle cx="80" cy="120" r="20" stroke="url(#nodeGradient)" stroke-width="1" fill="none"/>
-    
-    <!-- Right Node -->
-    <circle cx="160" cy="120" r="16" fill="url(#nodeGradient)"/>
-    <circle cx="160" cy="120" r="20" stroke="url(#nodeGradient)" stroke-width="1" fill="none"/>
-    
-    <!-- Bottom Node -->
-    <circle cx="120" cy="160" r="18" fill="url(#nodeGradient)"/>
-    <circle cx="120" cy="160" r="22" stroke="url(#nodeGradient)" stroke-width="1" fill="none"/>
-  </g>
-
-  <!-- Pulse Animation -->
-  <style>
-    @keyframes pulse {
-      0% { transform: scale(1); opacity: 0.8; }
-      50% { transform: scale(1.1); opacity: 1; }
-      100% { transform: scale(1); opacity: 0.8; }
-    }
-    .nodes circle {
-      animation: pulse 3s infinite ease-in-out;
-    }
-    .nodes circle:nth-child(2n) {
-      animation-delay: 1s;
-    }
-    .nodes circle:nth-child(3n) {
-      animation-delay: 2s;
-    }
-  </style>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
 </svg>

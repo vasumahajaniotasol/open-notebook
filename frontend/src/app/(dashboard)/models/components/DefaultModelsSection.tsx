@@ -40,12 +40,12 @@ const defaultConfigs: DefaultConfig[] = [
     modelType: 'language',
     required: true
   },
-  {
-    key: 'default_tools_model',
-    label: 'Tools Model',
-    description: 'Used for function calling - OpenAI or Anthropic recommended',
-    modelType: 'language'
-  },
+  // {
+  //   key: 'default_tools_model',
+  //   label: 'Tools Model',
+  //   description: 'Used for function calling - OpenAI or Anthropic recommended',
+  //   modelType: 'language'
+  // },
   {
     key: 'large_context_model',
     label: 'Large Context Model',
@@ -59,18 +59,18 @@ const defaultConfigs: DefaultConfig[] = [
     modelType: 'embedding',
     required: true
   },
-  {
-    key: 'default_text_to_speech_model',
-    label: 'Text-to-Speech Model',
-    description: 'Used for podcast generation',
-    modelType: 'text_to_speech'
-  },
-  {
-    key: 'default_speech_to_text_model',
-    label: 'Speech-to-Text Model',
-    description: 'Used for audio transcription',
-    modelType: 'speech_to_text'
-  }
+  // {
+  //   key: 'default_text_to_speech_model',
+  //   label: 'Text-to-Speech Model',
+  //   description: 'Used for podcast generation',
+  //   modelType: 'text_to_speech'
+  // }
+  // {
+  //   key: 'default_speech_to_text_model',
+  //   label: 'Speech-to-Text Model',
+  //   description: 'Used for audio transcription',
+  //   modelType: 'speech_to_text'
+  // }
 ]
 
 export function DefaultModelsSection({ models, defaults }: DefaultModelsSectionProps) {

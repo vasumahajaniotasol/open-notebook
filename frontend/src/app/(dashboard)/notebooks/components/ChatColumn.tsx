@@ -89,7 +89,7 @@ export function ChatColumn({ notebookId, contextSelections }: ChatColumnProps) {
 
   return (
     <ChatPanel
-      title="Chat with Notebook"
+      title="Chat with Robo book"
       contextType="notebook"
       messages={chat.messages}
       isStreaming={chat.isSending}

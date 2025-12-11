@@ -42,31 +42,31 @@ import {
 
 const navigation = [
   {
-    title: 'Collect',
+    title: '',
     items: [
       { name: 'Sources', href: '/sources', icon: FileText },
     ],
   },
   {
-    title: 'Process',
+    title: '',
     items: [
       { name: 'Notebooks', href: '/notebooks', icon: Book },
-      { name: 'Ask and Search', href: '/search', icon: Search },
+      // { name: 'Ask and Search', href: '/search', icon: Search },
     ],
   },
+  // {
+  //   title: 'Create',
+  //   items: [
+  //     { name: 'Podcasts', href: '/podcasts', icon: Mic },
+  //   ],
+  // },
   {
-    title: 'Create',
-    items: [
-      { name: 'Podcasts', href: '/podcasts', icon: Mic },
-    ],
-  },
-  {
-    title: 'Manage',
+    title: '',
     items: [
       { name: 'Models', href: '/models', icon: Bot },
-      { name: 'Transformations', href: '/transformations', icon: Shuffle },
-      { name: 'Settings', href: '/settings', icon: Settings },
-      { name: 'Advanced', href: '/advanced', icon: Wrench },
+      // { name: 'Transformations', href: '/transformations', icon: Shuffle },
+      // { name: 'Settings', href: '/settings', icon: Settings },
+      // { name: 'Advanced', href: '/advanced', icon: Wrench },
     ],
   },
 ] as const
@@ -116,7 +116,7 @@ export function AppSidebar() {
           {isCollapsed ? (
             <div className="relative flex items-center justify-center w-full">
               <Image
-                src="/logo.svg"
+                src="/logo.jpg"
                 alt="Open Notebook"
                 width={32}
                 height={32}
@@ -134,9 +134,9 @@ export function AppSidebar() {
           ) : (
             <>
               <div className="flex items-center gap-2">
-                <Image src="/logo.svg" alt="Open Notebook" width={32} height={32} />
+                <Image src="/logo.jpg" alt="Open Notebook" width={32} height={32} />
                 <span className="text-base font-medium text-sidebar-foreground">
-                  Open Notebook
+                  Robo Book
                 </span>
               </div>
               <Button
@@ -220,7 +220,7 @@ export function AppSidebar() {
                   <Book className="h-4 w-4" />
                   Notebook
                 </DropdownMenuItem>
-                <DropdownMenuItem
+                {/* <DropdownMenuItem
                   onSelect={(event) => {
                     event.preventDefault()
                     handleCreateSelection('podcast')
@@ -229,16 +229,14 @@ export function AppSidebar() {
                 >
                   <Mic className="h-4 w-4" />
                   Podcast
-                </DropdownMenuItem>
+                </DropdownMenuItem> */}
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
 
           {navigation.map((section, index) => (
-            <div key={section.title}>
-              {index > 0 && (
-                <Separator className="my-3" />
-              )}
+            <div key={section.title +index} >
+             
               <div className="space-y-1">
                 {!isCollapsed && (
                   <h3 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-sidebar-foreground/60">
@@ -252,12 +250,14 @@ export function AppSidebar() {
                     <Button
                       variant={isActive ? 'secondary' : 'ghost'}
                       className={cn(
-                        'w-full gap-3 text-sidebar-foreground',
+                        'w-full gap-3 text-sidebar-foreground py-[24px] ',
                         isActive && 'bg-sidebar-accent text-sidebar-accent-foreground',
                         isCollapsed ? 'justify-center px-2' : 'justify-start'
                       )}
                     >
+                      <div className='border-2 rounded-[10px] p-[8px] ' >
                       <item.icon className="h-4 w-4" />
+                      </div>
                       {!isCollapsed && <span>{item.name}</span>}
                     </Button>
                   )
@@ -293,7 +293,7 @@ export function AppSidebar() {
           )}
         >
           {/* Command Palette hint */}
-          {!isCollapsed && (
+          {/* {!isCollapsed && (
             <div className="px-3 py-1.5 text-xs text-sidebar-foreground/60">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
@@ -308,9 +308,9 @@ export function AppSidebar() {
                 Navigation, search, ask, theme
               </p>
             </div>
-          )}
+          )} */}
 
-          <div
+          {/* <div
             className={cn(
               'flex',
               isCollapsed ? 'justify-center' : 'justify-start'
@@ -328,7 +328,7 @@ export function AppSidebar() {
             ) : (
               <ThemeToggle />
             )}
-          </div>
+          </div> */}
 
           {isCollapsed ? (
             <Tooltip>

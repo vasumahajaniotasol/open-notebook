@@ -312,10 +312,23 @@ async def delete_session(session_id: str):
 
 @router.post("/chat/execute", response_model=ExecuteChatResponse)
 async def execute_chat(request: ExecuteChatRequest):
-    """Execute a chat request and get AI response."""
+    """
+    FINAL VERSION:
+    - Embed ONLY the user's question (text-embedding-3-small)
+    - Fetch similar chunks from SurrealDB (vector search)
+    - Combine them into RAG context
+    - Send ONE final prompt to LLM
+    - Return one clean final answer
+    """
+
+    from langchain_core.messages import HumanMessage
+    from openai import OpenAI
+    import json
+
     try:
-        # Verify session exists
-        # Ensure session_id has proper table prefix
+        # ----------------------------
+        # Validate session
+        # ----------------------------
         full_session_id = (
             request.session_id
             if request.session_id.startswith("chat_session:")
@@ -323,37 +336,109 @@ async def execute_chat(request: ExecuteChatRequest):
         )
         session = await ChatSession.get(full_session_id)
         if not session:
-            raise HTTPException(status_code=404, detail="Session not found")
+            raise HTTPException(404, "Session not found")
 
-        # Determine model override (per-request override takes precedence over session-level)
+        # ----------------------------
+        # Model override
+        # ----------------------------
         model_override = (
             request.model_override
             if request.model_override is not None
             else getattr(session, "model_override", None)
         )
 
-        # Get current state
-        current_state = chat_graph.get_state(
-            config=RunnableConfig(
-                configurable={"thread_id": request.session_id}
-            )
+        # ----------------------------
+        # STEP 1 — Embed the question
+        # ----------------------------
+        client = OpenAI()
+        embedding_response = client.embeddings.create(
+            model="text-embedding-3-small",
+            input=request.message
+        )
+        query_embedding = embedding_response.data[0].embedding
+
+        # ----------------------------
+        # STEP 2 — Vector search in SurrealDB
+        # ----------------------------
+        top_k = 8
+
+        results = await repo_query(
+            """
+            SELECT * FROM fn::vector_search(
+                $query_vector,
+                $top_k,
+                true,      -- include sources
+                true,      -- include notes
+                0.1        -- similarity threshold
+            );
+            """,
+            {
+                "query_vector": query_embedding,
+                "top_k": top_k,
+            },
         )
 
-        # Prepare state for execution
+        # ----------------------------
+        # STEP 3 — Extract relevant text chunks
+        # ----------------------------
+        relevant_chunks = []
+
+        for r in results:
+            if "matches" in r and r["matches"]:
+                relevant_chunks.append("\n".join(r["matches"]))
+            elif "content" in r and r["content"]:
+                # source_embedding returns "content"
+                if isinstance(r["content"], list):
+                    relevant_chunks.append("\n".join(r["content"]))
+                else:
+                    relevant_chunks.append(str(r["content"]))
+
+        # If nothing found, fallback gracefully
+        if not relevant_chunks:
+            final_answer = "No relevant information was found in the document to answer your question."
+            return ExecuteChatResponse(
+                session_id=request.session_id,
+                messages=[
+                    ChatMessage(
+                        id="msg_final",
+                        type="ai",
+                        content=final_answer
+                    )
+                ]
+            )
+
+        # ----------------------------
+        # STEP 4 — Build final RAG prompt
+        # ----------------------------
+        context_text = "\n\n---\n\n".join(relevant_chunks)
+
+        final_prompt = f"""
+You are a forensic data analysis assistant.
+Use ONLY the information from CONTEXT below to answer the question.
+
+CONTEXT:
+{context_text}
+
+QUESTION:
+{request.message}
+
+Provide a concise and accurate FINAL ANSWER.
+"""
+
+        # ----------------------------
+        # STEP 5 — Send final prompt to LangGraph LLM
+        # ----------------------------
+        current_state = chat_graph.get_state(
+            config=RunnableConfig(configurable={"thread_id": request.session_id})
+        )
         state_values = current_state.values if current_state else {}
-        state_values["messages"] = state_values.get("messages", [])
-        state_values["context"] = request.context
-        state_values["model_override"] = model_override
+        if "messages" not in state_values:
+            state_values["messages"] = []
 
-        # Add user message to state
-        from langchain_core.messages import HumanMessage
+        state_values["messages"].append(HumanMessage(content=final_prompt))
 
-        user_message = HumanMessage(content=request.message)
-        state_values["messages"].append(user_message)
-
-        # Execute chat graph
         result = chat_graph.invoke(
-            input=state_values,  # type: ignore[arg-type]
+            input=state_values,
             config=RunnableConfig(
                 configurable={
                     "thread_id": request.session_id,
@@ -362,27 +447,52 @@ async def execute_chat(request: ExecuteChatRequest):
             ),
         )
 
-        # Update session timestamp
+        ai_messages = result.get("messages", [])
+
+        # Save final AI message into session history
+        for m in ai_messages:
+            if m.type == "ai":
+                state_values["messages"].append(m)
+
         await session.save()
 
-        # Convert messages to response format
-        messages: list[ChatMessage] = []
-        for msg in result.get("messages", []):
-            messages.append(
-                ChatMessage(
-                    id=getattr(msg, "id", f"msg_{len(messages)}"),
-                    type=msg.type if hasattr(msg, "type") else "unknown",
-                    content=msg.content if hasattr(msg, "content") else str(msg),
-                    timestamp=None,
-                )
+        # ----------------------------
+        # Convert for UI
+        # ----------------------------
+        ui_messages = [
+            ChatMessage(
+                id=f"msg_{i}",
+                type=msg.type,
+                content=msg.content,
+                timestamp=None
             )
+            for i, msg in enumerate(ai_messages)
+        ]
 
-        return ExecuteChatResponse(session_id=request.session_id, messages=messages)
-    except NotFoundError:
-        raise HTTPException(status_code=404, detail="Session not found")
+        return ExecuteChatResponse(
+            session_id=request.session_id,
+            messages=ui_messages
+        )
+
     except Exception as e:
-        logger.error(f"Error executing chat: {str(e)}")
-        raise HTTPException(status_code=500, detail=f"Error executing chat: {str(e)}")
+        logger.exception("Error executing chat")
+        raise HTTPException(500, f"Error executing chat: {str(e)}")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 @router.post("/chat/context", response_model=BuildContextResponse)

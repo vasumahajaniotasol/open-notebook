@@ -19,7 +19,7 @@ class SearchService:
         self,
         query: str,
         search_type: str = "text",
-        limit: int = 100,
+        limit: int = 100 , #changed from 100 to 10 on Dec8,2025
         search_sources: bool = True,
         search_notes: bool = True,
         minimum_score: float = 0.2
